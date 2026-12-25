@@ -53,13 +53,14 @@
 
   if (!shell || !bookEl) return;
 
+  const assetPrefix = shell.dataset.assetPrefix || '';
   let activeKey = 'inground';
   let currentPage = 1;
   let forceSingle = window.innerWidth < 860;
   let touchStartX = null;
 
   const pad = (n) => String(n).padStart(2, '0');
-  const pageSrc = (book, n) => `${book.basePath}${pad(n)}.webp`;
+  const pageSrc = (book, n) => `${assetPrefix}${book.basePath}${pad(n)}.webp`;
 
   const isSpreadMode = () => !forceSingle && window.innerWidth >= 860;
 

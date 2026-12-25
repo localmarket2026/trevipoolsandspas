@@ -2,43 +2,199 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
-    { "source": "/kelowna-bc/", "destination": "/kelowna/", "permanent": true },
-    { "source": "/kelowna-bc", "destination": "/kelowna/", "permanent": true },
-    { "source": "/calgary-alberta/", "destination": "/calgary/", "permanent": true },
-    { "source": "/calgary-alberta", "destination": "/calgary/", "permanent": true },
-    { "source": "/pool-collection/in-ground-pools/", "destination": "/inground-pools/", "permanent": true },
-    { "source": "/pool-collection/in-ground-pools", "destination": "/inground-pools/", "permanent": true },
-    { "source": "/pool-collection/semi-in-ground-pools/", "destination": "/semi-inground-pools/", "permanent": true },
-    { "source": "/pool-collection/semi-in-ground-pools", "destination": "/semi-inground-pools/", "permanent": true },
-    { "source": "/pool-collection/above-ground-pools/", "destination": "/above-ground-pools/", "permanent": true },
-    { "source": "/pool-collection/above-ground-pools", "destination": "/above-ground-pools/", "permanent": true },
-    { "source": "/pool-collection/above-ground-pools-2/", "destination": "/above-ground-pools/", "permanent": true },
-    { "source": "/pool-collection/above-ground-pools-2", "destination": "/above-ground-pools/", "permanent": true },
-    { "source": "/spas-collection/", "destination": "/spas/", "permanent": true },
-    { "source": "/spas-collection", "destination": "/spas/", "permanent": true },
-    { "source": "/contact-kelowna/", "destination": "/kelowna/#kelowna-quote", "permanent": true },
-    { "source": "/quote-request-kelowna/", "destination": "/kelowna/#kelowna-quote", "permanent": true },
-    { "source": "/contact-calgary/", "destination": "/calgary/#calgary-quote", "permanent": true },
-    { "source": "/quote-request-calgary/", "destination": "/calgary/#calgary-quote", "permanent": true },
-    { "source": "/pool-heat-pumps-heaters-kelowna/", "destination": "/services/#openings-closings", "permanent": true },
-    { "source": "/december-above-ground-pool-special/", "destination": "/above-ground-pools/", "permanent": true }
+    {
+      "source": "/category/calgary-pool-store/",
+      "destination": "/calgary-alberta/",
+      "permanent": true
+    },
+    {
+      "source": "/category/calgary-pool-store",
+      "destination": "/calgary-alberta/",
+      "permanent": true
+    },
+    {
+      "source": "/category/free-water-testing/",
+      "destination": "/services/water-testing-chemicals/",
+      "permanent": true
+    },
+    {
+      "source": "/category/free-water-testing",
+      "destination": "/services/water-testing-chemicals/",
+      "permanent": true
+    },
+    {
+      "source": "/category/in-ground-pool/",
+      "destination": "/pool-collection/in-ground-pools/",
+      "permanent": true
+    },
+    {
+      "source": "/category/in-ground-pool",
+      "destination": "/pool-collection/in-ground-pools/",
+      "permanent": true
+    },
+    {
+      "source": "/category/pool-chemistry/",
+      "destination": "/services/water-testing-chemicals/",
+      "permanent": true
+    },
+    {
+      "source": "/category/pool-chemistry",
+      "destination": "/services/water-testing-chemicals/",
+      "permanent": true
+    },
+    {
+      "source": "/category/pool-closing/",
+      "destination": "/when-should-you-close-your-pool-for-winter-in-kelowna-or-calgary/",
+      "permanent": true
+    },
+    {
+      "source": "/category/pool-closing",
+      "destination": "/when-should-you-close-your-pool-for-winter-in-kelowna-or-calgary/",
+      "permanent": true
+    },
+    {
+      "source": "/category/pool-liner-replacement/",
+      "destination": "/pool-collection/pool-liners/",
+      "permanent": true
+    },
+    {
+      "source": "/category/pool-liner-replacement",
+      "destination": "/pool-collection/pool-liners/",
+      "permanent": true
+    },
+    {
+      "source": "/category/pool-liners/",
+      "destination": "/pool-collection/pool-liners/",
+      "permanent": true
+    },
+    {
+      "source": "/category/pool-liners",
+      "destination": "/pool-collection/pool-liners/",
+      "permanent": true
+    },
+    {
+      "source": "/category/pool-services/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/category/pool-services",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/category/uncategorized/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/uncategorized",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/category/winterization/",
+      "destination": "/when-should-you-close-your-pool-for-winter-in-kelowna-or-calgary/",
+      "permanent": true
+    },
+    {
+      "source": "/category/winterization",
+      "destination": "/when-should-you-close-your-pool-for-winter-in-kelowna-or-calgary/",
+      "permanent": true
+    },
+    {
+      "source": "/why-is-my-pool-water-cloudy-even-though-chlorine-is-normal-blog/page/2/",
+      "destination": "/why-is-my-pool-water-cloudy-even-though-the-chlorine-level-is-normal/",
+      "permanent": true
+    },
+    {
+      "source": "/why-is-my-pool-water-cloudy-even-though-chlorine-is-normal-blog/page/2",
+      "destination": "/why-is-my-pool-water-cloudy-even-though-the-chlorine-level-is-normal/",
+      "permanent": true
+    },
+    {
+      "source": "/why-is-my-pool-water-cloudy-even-though-chlorine-is-normal-blog/page/6/",
+      "destination": "/why-is-my-pool-water-cloudy-even-though-the-chlorine-level-is-normal/",
+      "permanent": true
+    },
+    {
+      "source": "/why-is-my-pool-water-cloudy-even-though-chlorine-is-normal-blog/page/6",
+      "destination": "/why-is-my-pool-water-cloudy-even-though-the-chlorine-level-is-normal/",
+      "permanent": true
+    },
+    {
+      "source": "/pool-collection/above-ground-pools-2/",
+      "destination": "/pool-collection/above-ground-pools/",
+      "permanent": true
+    },
+    {
+      "source": "/kelowna/",
+      "destination": "/kelowna-bc/",
+      "permanent": true
+    },
+    {
+      "source": "/calgary/",
+      "destination": "/calgary-alberta/",
+      "permanent": true
+    },
+    {
+      "source": "/inground-pools/",
+      "destination": "/pool-collection/in-ground-pools/",
+      "permanent": true
+    },
+    {
+      "source": "/semi-inground-pools/",
+      "destination": "/pool-collection/semi-in-ground-pools/",
+      "permanent": true
+    },
+    {
+      "source": "/above-ground-pools/",
+      "destination": "/pool-collection/above-ground-pools/",
+      "permanent": true
+    },
+    {
+      "source": "/spas/",
+      "destination": "/spas-collection/",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self)" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://api.catalystcrm.ca; frame-src 'self' https://api.catalystcrm.ca https://www.google.com; connect-src 'self' https:; frame-ancestors 'self';" }
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(self)"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://api.catalystcrm.ca; frame-src 'self' https://api.catalystcrm.ca https://www.google.com; connect-src 'self' https:; frame-ancestors 'self';"
+        }
       ]
     },
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]
