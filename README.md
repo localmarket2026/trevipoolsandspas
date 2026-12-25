@@ -6,10 +6,10 @@ Redesigned multi-page static website for **Trevi Pools & Spas** serving **Kelown
 - `index.html` — Sunlit 4-slide crossfading homepage (`lang="en-CA"`), filterable 9-card pool & spa gallery with zoom lightbox, *Manufactured in Quebec* heritage & structural cutaway section, interactive Western Canadian terrain selector, services, Kelowna & Calgary showrooms, FAQ accordion, and dual-branch consultation section (Kelowna live Catalyst CRM + Calgary dedicated form).
 - `kelowna.html` — Kelowna & Okanagan Valley showroom page (`151 Adams Rd #3`), sloped-yard expertise, service communities, and live Catalyst CRM quote embed.
 - `calgary.html` — Calgary & Southern Alberta showroom page (`4427D 72 Ave SE`), chinook freeze-thaw engineering, service communities, and dedicated Calgary quote form.
-- `inground-pools.html` — Trevi Prestige, Infinity, Premium, Fuzion, Futura, custom Canadian liners & 80-mil membranes, model comparison table, and photo lightbox.
-- `semi-inground-pools.html` — Trevi Europea, Prestige Exposed, and Harmony split showcases engineered for sloped BC & AB yards.
-- `above-ground-pools.html` — Quebec-manufactured Trevi Omega & Phoenix salt-ready aluminum and resin pools.
-- `spas.html` — Filterable Lachute-built Lacus four-season hot tubs (Equinox, Tahoe, Orion, Aspen, Trevi Signature) & Trevi Swim Spas with `Product`/`ItemList` JSON-LD and photo lightbox.
+- `inground-pools.html` — Official `trevi.ca` inground lineup: Prestige, Infinity, Premium, Futura, Acero, Millenium, URBANI4, Prestige Exposed, custom Canadian liners & 80-mil membranes, model comparison table, and photo lightbox.
+- `semi-inground-pools.html` — Official `trevi.ca` semi-inground lineup: Trevi Europea, Prestige Exposed, and Trevi Zenith split showcases engineered for sloped BC & AB yards.
+- `above-ground-pools.html` — Official `trevi.ca` Quebec-made showroom above-ground lineup: Omega, Vega, Onyx, Phoenix & Nova (plus Alumi, Solaris, Astral & Matrix reference), comparison table, and lightbox.
+- `spas.html` — Filterable Lachute-built Quebec-verified hot tubs (all 12 current models + 6 showroom exclusives) & Trevi Spartan, Crossfit, and Party swim spas with `ItemList` JSON-LD and photo lightbox.
 - `services.html` — Free digital water testing, openings/closings/heat pumps, certified installations, and custom liners/80-mil membranes with `Service` JSON-LD.
 
 ## Assets & Configuration
