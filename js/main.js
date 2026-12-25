@@ -227,15 +227,25 @@
       const lastName = calgaryForm.querySelector('#calgary-last-name')?.value.trim() || '';
       const email = calgaryForm.querySelector('#calgary-email')?.value.trim() || '';
       const phone = calgaryForm.querySelector('#calgary-phone')?.value.trim() || '';
+      const address = calgaryForm.querySelector('#calgary-address')?.value.trim() || '';
       const city = calgaryForm.querySelector('#calgary-city')?.value.trim() || 'Calgary, AB';
       const reason = calgaryReasonSelect?.value || 'Inground Pool';
       const access = calgaryForm.querySelector('#calgary-access')?.value || '';
+      const promoCode = calgaryForm.querySelector('#calgary-promo')?.value.trim() || '';
       const message = calgaryForm.querySelector('#calgary-notes')?.value.trim() || '';
+      const consentCheckbox = calgaryForm.querySelector('#calgary-consent');
 
       if (!firstName || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         calgaryStatus.hidden = false;
         calgaryStatus.className = 'form-status form-status--error';
         calgaryStatus.textContent = 'Please enter your first name and a valid email address for our Calgary team.';
+        return;
+      }
+
+      if (consentCheckbox && !consentCheckbox.checked) {
+        calgaryStatus.hidden = false;
+        calgaryStatus.className = 'form-status form-status--error';
+        calgaryStatus.textContent = 'Please check the consent box so our Calgary team can contact you regarding your quote.';
         return;
       }
 
@@ -250,11 +260,14 @@
               lastName,
               email,
               phone,
+              address,
               city,
               province: 'AB',
               reason,
               yardAccess: access,
+              promoCode,
               message,
+              consent: consentCheckbox ? consentCheckbox.checked : true,
             }),
           });
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
