@@ -17,13 +17,32 @@
       <p class="eyebrow">404 &bull; Page Not Found</p>
       <h1 class="section-title">We couldn't find that page.</h1>
       <p class="section-lead" style="margin-inline: auto; margin-bottom: 2rem;">
-        The pool or spa page you're looking for may have moved. Return to our homepage to explore 100% Canadian-made, tariff-free pools, four-season spas, and our Kelowna &amp; Calgary showrooms.
+        The pool or spa page you're looking for may have moved. Return to our homepage to explore our swimming pools, four-season spas, and Kelowna &amp; Calgary showrooms.
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center;">
-        <a href="index.html" class="btn btn--primary">Back to Homepage</a>
-        <a href="index.html#consultation" class="btn btn--outline">Request Free Quote</a>
+        <a href="./" class="btn btn--primary">Back to Homepage</a>
+        <a href="./#consultation" class="btn btn--outline">Request Free Quote</a>
       </div>
     </div>
   </main>
+  <script>
+    (function () {
+      var map = {
+        'spas.html': 'spas-collection/',
+        'inground-pools.html': 'pool-collection/in-ground-pools/',
+        'semi-inground-pools.html': 'pool-collection/semi-in-ground-pools/',
+        'above-ground-pools.html': 'pool-collection/above-ground-pools/',
+        'kelowna.html': 'kelowna-bc/',
+        'calgary.html': 'calgary-alberta/',
+        'services.html': 'services/',
+        'brochure.html': 'in-ground-pool-brochure/'
+      };
+      var file = window.location.pathname.split('/').pop();
+      if (map[file]) {
+        var base = window.location.pathname.slice(0, window.location.pathname.lastIndexOf('/') + 1);
+        window.location.replace(base + map[file] + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
 </body>
 </html>
