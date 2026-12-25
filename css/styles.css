@@ -2150,27 +2150,32 @@ button {
 }
 
 .flipbook-nav-btn {
-  width: 46px;
-  height: 46px;
+  width: 50px;
+  height: 50px;
   border-radius: 999px;
-  border: 1px solid hsla(0 0% 100% / 0.28);
-  background: hsla(204 59% 14% / 0.86);
+  border: 1px solid hsla(199 88% 72% / 0.55);
+  background: var(--brand-cerulean);
   color: #fff;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 8px 24px hsla(200 84% 40% / 0.35);
   transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
   z-index: 3;
 }
 
 .flipbook-nav-btn:hover:not(:disabled) {
-  background: var(--brand-cerulean);
-  border-color: var(--brand-cerulean);
-  transform: scale(1.06);
+  background: var(--brand-cerulean-hover);
+  border-color: #fff;
+  transform: scale(1.08);
 }
 
 .flipbook-nav-btn:disabled {
-  opacity: 0.3;
+  background: hsla(0 0% 100% / 0.08);
+  border-color: hsla(0 0% 100% / 0.16);
+  box-shadow: none;
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
@@ -2179,11 +2184,11 @@ button {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
   }
   .flipbook-nav-btn:hover:not(:disabled) {
-    transform: translateY(-50%) scale(1.05);
+    transform: translateY(-50%) scale(1.06);
   }
   .flipbook-nav-btn--prev { left: 0.35rem; }
   .flipbook-nav-btn--next { right: 0.35rem; }
@@ -2196,17 +2201,28 @@ button {
   width: 100%;
   max-width: 1040px;
   transform-style: preserve-3d;
-  transition: transform 320ms var(--ease-out), opacity 220ms var(--ease-out);
 }
 
-.flipbook-book.is-turning-next {
-  transform: rotateY(-8deg) scale(0.985);
-  opacity: 0.86;
+@keyframes flipInNext {
+  0% {
+    opacity: 0.55;
+    transform: perspective(1400px) rotateY(-22deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+  }
 }
 
-.flipbook-book.is-turning-prev {
-  transform: rotateY(8deg) scale(0.985);
-  opacity: 0.86;
+@keyframes flipInPrev {
+  0% {
+    opacity: 0.55;
+    transform: perspective(1400px) rotateY(22deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+  }
 }
 
 .flipbook-page {
@@ -2217,12 +2233,26 @@ button {
   overflow: hidden;
   cursor: pointer;
   box-shadow: 0 22px 54px hsla(204 70% 3% / 0.55);
+  transform-origin: center left;
+}
+
+.flipbook-page--left {
+  transform-origin: center right;
+}
+
+.flipbook-page.is-flip-in-next {
+  animation: flipInNext 320ms var(--ease-out);
+}
+
+.flipbook-page.is-flip-in-prev {
+  animation: flipInPrev 320ms var(--ease-out);
 }
 
 .flipbook-page--single {
   flex: 0 1 560px;
   max-width: 560px;
   border-radius: var(--radius-sm);
+  transform-origin: center center;
 }
 
 .flipbook-page--left {

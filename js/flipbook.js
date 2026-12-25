@@ -7,7 +7,7 @@
 
   const BOOKS = {
     inground: {
-      title: 'Trevi In-Ground Pools Brochure (English)',
+      title: 'Trevi In-Ground Pools Brochure',
       pages: 60,
       basePath: 'assets/brochures/inground/page-',
       chapters: [
@@ -21,7 +21,7 @@
       ],
     },
     semi: {
-      title: 'Trevi Semi-Inground Pools Brochure (English)',
+      title: 'Trevi Semi-Inground Pools Brochure',
       pages: 8,
       basePath: 'assets/brochures/semi-inground/page-',
       chapters: [
@@ -90,7 +90,7 @@
     const book = BOOKS[activeKey];
     if (!lightbox || !lightboxImg || !lightboxCaption) return;
     lightboxImg.src = pageSrc(book, pageNum);
-    lightboxImg.alt = `${book.title} - Page ${pageNum}`;
+    lightboxImg.alt = `${book.title}, Page ${pageNum}`;
     lightboxCaption.textContent = `${book.title} (Page ${pageNum} of ${book.pages})`;
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -115,14 +115,6 @@
     const visible = getVisiblePages(book, currentPage);
     currentPage = visible[0];
 
-    if (direction) {
-      bookEl.classList.remove('is-turning-next', 'is-turning-prev');
-      bookEl.classList.add(direction === 'next' ? 'is-turning-next' : 'is-turning-prev');
-      window.setTimeout(() => {
-        bookEl.classList.remove('is-turning-next', 'is-turning-prev');
-      }, 220);
-    }
-
     bookEl.innerHTML = '';
     visible.forEach((pNum, idx) => {
       const wrap = document.createElement('div');
@@ -131,9 +123,18 @@
         mod = idx === 0 ? 'flipbook-page--left' : 'flipbook-page--right';
       }
       wrap.className = `flipbook-page ${mod}`;
-      wrap.title = visible.length === 2
-        ? (idx === 0 ? 'Click to turn back' : 'Click to turn forward')
-        : 'Click to zoom page';
+      if (direction === 'next') wrap.classList.add('is-flip-in-next');
+      if (direction === 'prev') wrap.classList.add('is-flip-in-prev');
+
+      if (visible.length === 2) {
+        wrap.title = idx === 0 ? 'Click to flip back' : 'Click to flip forward';
+      } else if (pNum === 1) {
+        wrap.title = 'Click to open brochure';
+      } else if (pNum === book.pages) {
+        wrap.title = 'Click to flip back';
+      } else {
+        wrap.title = 'Click right side for next page, left side for previous page';
+      }
 
       const img = document.createElement('img');
       img.src = pageSrc(book, pNum);
@@ -144,17 +145,27 @@
 
       const badge = document.createElement('span');
       badge.className = 'flipbook-page__num';
-      badge.textContent = `Page ${pNum}`;
+      badge.textContent = pNum === 1 ? 'Click Cover to Flip →' : `Page ${pNum}`;
 
       wrap.appendChild(img);
       wrap.appendChild(badge);
 
-      wrap.addEventListener('click', () => {
+      wrap.addEventListener('click', (e) => {
         if (visible.length === 2) {
           if (idx === 0) stepPrev();
           else stepNext();
+          return;
+        }
+        // Single-page view (Cover, Back Cover, or mobile/single-page toggle)
+        if (pNum === 1) {
+          stepNext();
+        } else if (pNum === book.pages) {
+          stepPrev();
         } else {
-          openZoom(pNum);
+          const rect = wrap.getBoundingClientRect();
+          const clickX = e.clientX - rect.left;
+          if (clickX < rect.width * 0.38) stepPrev();
+          else stepNext();
         }
       });
 
