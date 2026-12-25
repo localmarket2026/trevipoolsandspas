@@ -153,7 +153,9 @@
   };
 
   document.querySelectorAll('.pool-card__zoom').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
       const card = btn.closest('.pool-card');
       const img = card ? card.querySelector('img') : null;
       const title = card ? card.querySelector('.pool-card__title')?.textContent : '';

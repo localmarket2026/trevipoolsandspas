@@ -756,6 +756,7 @@ button {
 }
 
 .pool-card {
+  position: relative;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -763,7 +764,16 @@ button {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
-  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+  transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out);
+}
+
+.pool-card:has(.pool-card__link) {
+  cursor: pointer;
+}
+
+.pool-card:has(.pool-card__link):focus-within {
+  outline: 2px solid var(--brand-cerulean);
+  outline-offset: 2px;
 }
 
 .pool-card[hidden] {
@@ -773,6 +783,7 @@ button {
 .pool-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
+  border-color: hsla(200 84% 40% / 0.35);
 }
 
 .pool-card__media {
@@ -797,6 +808,7 @@ button {
   position: absolute;
   right: 0.75rem;
   bottom: 0.75rem;
+  z-index: 3;
   width: 38px;
   height: 38px;
   border-radius: 999px;
@@ -807,6 +819,7 @@ button {
   place-items: center;
   backdrop-filter: blur(6px);
   opacity: 0.9;
+  cursor: pointer;
   transition: background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
 }
 
@@ -882,9 +895,31 @@ button {
   transition: color var(--t-fast) var(--ease-out), gap var(--t-fast) var(--ease-out);
 }
 
+.pool-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.pool-card:hover .pool-card__link,
 .pool-card__link:hover {
   color: var(--brand-cerulean);
   gap: 0.7rem;
+}
+
+.spec-table a {
+  color: var(--ink-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: hsla(200 84% 40% / 0.45);
+  text-underline-offset: 3px;
+  transition: color var(--t-fast) var(--ease-out), text-decoration-color var(--t-fast) var(--ease-out);
+}
+
+.spec-table a:hover {
+  color: var(--brand-cerulean);
+  text-decoration-color: var(--brand-cerulean);
 }
 
 /* ==========================================================================
