@@ -179,46 +179,97 @@
     }
   });
 
-  /* 6. Pre-fill Consultation Form from Showroom / Model CTAs */
-  const locationSelect = document.getElementById('consult-location');
-  const interestSelect = document.getElementById('consult-interest');
+  /* 6. Dual-Branch Consultation Switcher (Separate Kelowna & Calgary CRMs) */
+  const branchTabs = document.querySelectorAll('.branch-tab');
+  const branchPanels = document.querySelectorAll('.consult-grid[data-branch-panel]');
+  const calgaryReasonSelect = document.getElementById('calgary-reason');
+
+  const activateBranch = (branch) => {
+    branchTabs.forEach((tab) => {
+      const active = tab.dataset.branch === branch;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+    branchPanels.forEach((panel) => {
+      panel.hidden = panel.dataset.branchPanel !== branch;
+    });
+  };
+
+  branchTabs.forEach((tab) => {
+    tab.addEventListener('click', () => activateBranch(tab.dataset.branch));
+  });
 
   document.querySelectorAll('[data-prefill-location]').forEach((el) => {
     el.addEventListener('click', () => {
-      if (locationSelect) locationSelect.value = el.dataset.prefillLocation;
+      const loc = (el.dataset.prefillLocation || '').toLowerCase();
+      activateBranch(loc.includes('calgary') ? 'calgary' : 'kelowna');
     });
   });
 
   document.querySelectorAll('[data-prefill-interest]').forEach((el) => {
     el.addEventListener('click', () => {
-      if (interestSelect) interestSelect.value = el.dataset.prefillInterest;
+      if (calgaryReasonSelect && el.dataset.prefillInterest) {
+        calgaryReasonSelect.value = el.dataset.prefillInterest;
+      }
     });
   });
 
-  /* 7. Consultation Form Handling */
-  const form = document.getElementById('consultation-form');
-  const formStatus = document.getElementById('form-status');
+  /* 7. Calgary Dedicated Quote Form Handler
+     Configure CALGARY_CRM_WEBHOOK_URL (or swap in Calgary's CRM iframe) to post directly to Calgary's CRM. */
+  const CALGARY_CRM_WEBHOOK_URL = '';
+  const calgaryForm = document.getElementById('calgary-consultation-form');
+  const calgaryStatus = document.getElementById('calgary-form-status');
 
-  if (form && formStatus) {
-    form.addEventListener('submit', (e) => {
+  if (calgaryForm && calgaryStatus) {
+    calgaryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = form.querySelector('#consult-name')?.value.trim() || '';
-      const email = form.querySelector('#consult-email')?.value.trim() || '';
-      const location = locationSelect?.value || 'Kelowna, BC';
-      const interest = interestSelect?.value || 'Inground Pool';
+      const firstName = calgaryForm.querySelector('#calgary-first-name')?.value.trim() || '';
+      const lastName = calgaryForm.querySelector('#calgary-last-name')?.value.trim() || '';
+      const email = calgaryForm.querySelector('#calgary-email')?.value.trim() || '';
+      const phone = calgaryForm.querySelector('#calgary-phone')?.value.trim() || '';
+      const city = calgaryForm.querySelector('#calgary-city')?.value.trim() || 'Calgary, AB';
+      const reason = calgaryReasonSelect?.value || 'Inground Pool';
+      const access = calgaryForm.querySelector('#calgary-access')?.value || '';
+      const message = calgaryForm.querySelector('#calgary-notes')?.value.trim() || '';
 
-      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        formStatus.hidden = false;
-        formStatus.className = 'form-status form-status--error';
-        formStatus.textContent = 'Please enter your name and a valid email address so our local team can follow up.';
+      if (!firstName || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        calgaryStatus.hidden = false;
+        calgaryStatus.className = 'form-status form-status--error';
+        calgaryStatus.textContent = 'Please enter your first name and a valid email address for our Calgary team.';
         return;
       }
 
-      const phone = location.includes('Calgary') ? '(403) 698-8485' : '(778) 753-0141';
-      formStatus.hidden = false;
-      formStatus.className = 'form-status form-status--success';
-      formStatus.textContent = `Thank you, ${name}. Your ${interest} consultation request for ${location} is ready. For immediate assistance, call our showroom directly at ${phone}.`;
-      form.reset();
+      if (CALGARY_CRM_WEBHOOK_URL) {
+        try {
+          const resp = await fetch(CALGARY_CRM_WEBHOOK_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              branch: 'Calgary, AB',
+              firstName,
+              lastName,
+              email,
+              phone,
+              city,
+              province: 'AB',
+              reason,
+              yardAccess: access,
+              message,
+            }),
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        } catch (err) {
+          calgaryStatus.hidden = false;
+          calgaryStatus.className = 'form-status form-status--error';
+          calgaryStatus.textContent = 'Unable to send online right now — please call our Calgary showroom directly at (403) 698-8485.';
+          return;
+        }
+      }
+
+      calgaryStatus.hidden = false;
+      calgaryStatus.className = 'form-status form-status--success';
+      calgaryStatus.textContent = `Thank you, ${firstName}. Your ${reason} inquiry for ${city} has been prepared for our Calgary team. For immediate assistance, call Calgary directly at (403) 698-8485.`;
+      calgaryForm.reset();
     });
   }
 })();
