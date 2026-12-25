@@ -13,7 +13,7 @@
   <meta property="og:title" content="Trevi Pools &amp; Spas | Quebec-Made Pools in Kelowna &amp; Calgary" />
   <meta property="og:description" content="Factory-direct Canadian swimming pools manufactured in Quebec for over 50 years, installed by local teams in Kelowna, BC and Calgary, AB." />
   <meta property="og:url" content="https://trevipoolsandspas.ca/" />
-  <meta property="og:image" content="https://trevipoolsandspas.ca/assets/images/semi-inground-kelowna.webp" />
+  <meta property="og:image" content="https://trevipoolsandspas.ca/assets/images/prestige-milan-hero.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Trevi Pools &amp; Spas | Quebec-Made Pools in Kelowna &amp; Calgary" />
   <meta name="twitter:description" content="Factory-direct Canadian pools built in Quebec for Western Canadian climates. Visit our Kelowna &amp; Calgary showrooms." />
@@ -234,26 +234,63 @@
     <!-- Hero -->
     <section class="hero" id="top" aria-label="Hero showcase">
       <div class="hero__media">
-        <img
-          src="assets/images/semi-inground-kelowna.webp"
-          alt="Trevi Canadian-made semi-inground rectangular swimming pool installed on a modern stone terrace in Kelowna"
-          width="1100"
-          height="733"
-          loading="eager"
-          fetchpriority="high"
-        />
+        <div class="hero__slide is-active" data-slide="0">
+          <img
+            src="assets/images/prestige-milan-hero.jpg"
+            alt="Trevi Prestige Canadian-made concrete inground swimming pool with sun-shelf lounge entry and modern stone architecture"
+            width="1600"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero__slide" data-slide="1">
+          <img
+            src="assets/images/europea-milan-stone.jpg"
+            alt="Trevi Europea semi-inground concrete swimming pool clad in dark quartz stone beside a cedar-and-stone modern home at dusk"
+            width="1600"
+            height="900"
+            decoding="async"
+          />
+        </div>
+        <div class="hero__slide" data-slide="2">
+          <img
+            src="assets/images/infinity-waterfall.jpg"
+            alt="Trevi Infinity reinforced concrete overflow swimming pool with cascading waterfall basin and terraced hillside landscaping"
+            width="1600"
+            height="900"
+            decoding="async"
+          />
+        </div>
         <div class="hero__scrim" aria-hidden="true"></div>
       </div>
 
       <div class="container hero__content">
-        <p class="hero__kicker">Manufactured in Quebec &bull; Installed in Kelowna &amp; Calgary</p>
-        <h1 class="hero__title">Factory-Direct Canadian Pools. Engineered for Western Terrain.</h1>
-        <p class="hero__subtitle">
-          For over 50 years, Trevi has manufactured inground, semi-inground, and above-ground pools in Quebec — paired with Canadian-built Lacus hot tubs and our own factory-trained installation crews across BC and Alberta.
-        </p>
-        <div class="hero__actions">
-          <a href="#consultation" class="btn btn--primary" id="hero-cta-consult">Book Free Site Consultation</a>
-          <a href="#collections" class="btn btn--ghost-light" id="hero-cta-collections">Explore Pool &amp; Spa Collections</a>
+        <div class="hero__copy">
+          <p class="hero__kicker">Manufactured in Quebec &bull; Installed in Kelowna &amp; Calgary</p>
+          <h1 class="hero__title">Factory-Direct Canadian Pools. Engineered for Western Terrain.</h1>
+          <p class="hero__subtitle">
+            For over 50 years, Trevi has manufactured architectural concrete, semi-inground, and above-ground pools in Quebec — paired with Canadian-built Lacus hot tubs and our own factory-trained installation crews across BC and Alberta.
+          </p>
+          <div class="hero__actions">
+            <a href="#consultation" class="btn btn--primary" id="hero-cta-consult">Book Free Site Consultation</a>
+            <a href="#collections" class="btn btn--ghost-light" id="hero-cta-collections">Explore Pool &amp; Spa Collections</a>
+          </div>
+        </div>
+
+        <div class="hero__switcher" role="group" aria-label="Featured pool showcase">
+          <button type="button" class="hero-switch-btn is-active" aria-pressed="true" id="hero-btn-prestige">
+            <span>Trevi Prestige</span>
+            <span class="hero-switch-btn__tag">Inground</span>
+          </button>
+          <button type="button" class="hero-switch-btn" aria-pressed="false" id="hero-btn-europea">
+            <span>Trevi Europea</span>
+            <span class="hero-switch-btn__tag">Semi-Inground</span>
+          </button>
+          <button type="button" class="hero-switch-btn" aria-pressed="false" id="hero-btn-infinity">
+            <span>Trevi Infinity</span>
+            <span class="hero-switch-btn__tag">Overflow</span>
+          </button>
         </div>
       </div>
 
@@ -287,7 +324,7 @@
             <p class="eyebrow">Canadian-Made Lineup</p>
             <h2 class="section-title">Pools &amp; Spas Built for Four-Season Backyards</h2>
             <p class="section-lead">
-              Explore our Quebec-manufactured swimming pools and Lachute-built Lacus hot tubs. Filter by pool style or click any installation to inspect it up close.
+              Explore our Quebec-manufactured concrete, hybrid, and above-ground swimming pools alongside Lachute-built Lacus hot tubs. Filter by style or click any photo to inspect it full-size.
             </p>
           </div>
 
@@ -301,12 +338,182 @@
         </div>
 
         <div class="collection-grid" id="collection-grid">
-          <!-- Card 1: Trevi Fuzion Inground -->
+          <!-- Card 1: Trevi Prestige Inground -->
+          <article class="pool-card" data-category="inground">
+            <div class="pool-card__media">
+              <img
+                src="assets/images/prestige-milan-hero.jpg"
+                alt="Trevi Prestige concrete inground swimming pool with sun-shelf steps and contemporary stone deck"
+                width="1600"
+                height="900"
+                loading="lazy"
+              />
+              <button type="button" class="pool-card__zoom" aria-label="View Trevi Prestige photo larger">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="pool-card__body">
+              <span class="pool-card__meta">Flagship Inground &bull; Reinforced Concrete</span>
+              <h3 class="pool-card__title">Trevi Prestige</h3>
+              <p class="pool-card__desc">
+                Self-supporting reinforced concrete walls manufactured in Quebec with razor-sharp linear geometry, generous sun-shelf entries, and designer Trevi liners.
+              </p>
+              <ul class="pool-card__specs">
+                <li>Monolithic reinforced concrete &amp; resin structure</li>
+                <li>Straight vertical walls maximize swim area</li>
+                <li>Optional beach entry, spillovers &amp; 80-mil membranes</li>
+              </ul>
+              <a href="#consultation" class="pool-card__link" data-prefill-interest="Inground Pool">Request Prestige Quote <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <!-- Card 2: Trevi Europea Semi-Inground -->
+          <article class="pool-card" data-category="semi-inground">
+            <div class="pool-card__media">
+              <img
+                src="assets/images/europea-milan-stone.jpg"
+                alt="Trevi Europea semi-inground concrete pool clad in dark architectural quartz stone at sunset"
+                width="1600"
+                height="900"
+                loading="lazy"
+              />
+              <button type="button" class="pool-card__zoom" aria-label="View Trevi Europea photo larger">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="pool-card__body">
+              <span class="pool-card__meta">Semi-Inground &bull; Architectural Concrete</span>
+              <h3 class="pool-card__title">Trevi Europea</h3>
+              <p class="pool-card__desc">
+                A full-concrete elevated pool that rises 16 inches above grade — ready to finish with stacked stone, architectural tile, or custom coping for a striking European silhouette.
+              </p>
+              <ul class="pool-card__specs">
+                <li>Self-supporting concrete wall ideal for varied grades</li>
+                <li>Custom stone, quartz, or stucco exterior cladding</li>
+                <li>Built in Quebec for Canadian freeze-thaw cycles</li>
+              </ul>
+              <a href="#consultation" class="pool-card__link" data-prefill-interest="Semi-Inground Pool">Request Europea Quote <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <!-- Card 3: Trevi Infinity Overflow -->
+          <article class="pool-card" data-category="inground">
+            <div class="pool-card__media">
+              <img
+                src="assets/images/infinity-waterfall.jpg"
+                alt="Trevi Infinity concrete overflow swimming pool with cascading water edge and stacked stone basin"
+                width="1600"
+                height="900"
+                loading="lazy"
+              />
+              <button type="button" class="pool-card__zoom" aria-label="View Trevi Infinity photo larger">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="pool-card__body">
+              <span class="pool-card__meta">Luxury Inground &bull; Vanishing Edge</span>
+              <h3 class="pool-card__title">Trevi Infinity</h3>
+              <p class="pool-card__desc">
+                A 56-inch freestanding reinforced concrete overflow pool engineered for hillside lake-view estates in Kelowna and luxury custom builds in Calgary.
+              </p>
+              <ul class="pool-card__specs">
+                <li>Dramatic cascading overflow weir &amp; catch basin</li>
+                <li>Heavy-duty reinforced 3D textured membrane option</li>
+                <li>Preserves panoramic Okanagan &amp; mountain views</li>
+              </ul>
+              <a href="#consultation" class="pool-card__link" data-prefill-interest="Inground Pool">Design an Infinity Pool <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <!-- Card 4: Trevi Prestige Exposed (Sloped Terrain) -->
+          <article class="pool-card" data-category="semi-inground">
+            <div class="pool-card__media">
+              <img
+                src="assets/images/prestige-exposed-hillside.jpg"
+                alt="Trevi Prestige Exposed concrete swimming pool built into a sloped hillside with stacked-stone retaining facade and glass railings"
+                width="1600"
+                height="900"
+                loading="lazy"
+              />
+              <button type="button" class="pool-card__zoom" aria-label="View Trevi Prestige Exposed photo larger">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="pool-card__body">
+              <span class="pool-card__meta">Sloped Terrain &bull; Exposed Concrete Wall</span>
+              <h3 class="pool-card__title">Trevi Prestige Exposed</h3>
+              <p class="pool-card__desc">
+                Engineered specifically for steep hillside lots in West Kelowna, Upper Mission, and Foothills — one to three freestanding concrete walls emerge gracefully above the slope.
+              </p>
+              <ul class="pool-card__specs">
+                <li>Eliminates massive retaining walls &amp; rock blasting</li>
+                <li>100% self-supporting reinforced concrete structure</li>
+                <li>Seamless architectural stonework &amp; glass railing finish</li>
+              </ul>
+              <a href="#consultation" class="pool-card__link" data-prefill-interest="Semi-Inground Pool">Plan a Hillside Build <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <!-- Card 5: Trevi Premium Inground -->
+          <article class="pool-card" data-category="inground">
+            <div class="pool-card__media">
+              <img
+                src="assets/images/premium-garden.jpg"
+                alt="Trevi Premium rectangular inground swimming pool surrounded by ornamental evergreens, stone pavers, and glass fencing"
+                width="1600"
+                height="900"
+                loading="lazy"
+              />
+              <button type="button" class="pool-card__zoom" aria-label="View Trevi Premium photo larger">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <line x1="11" y1="8" x2="11" y2="14"></line>
+                  <line x1="8" y1="11" x2="14" y2="11"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="pool-card__body">
+              <span class="pool-card__meta">Inground Pool &bull; Classic &amp; Modern</span>
+              <h3 class="pool-card__title">Trevi Premium</h3>
+              <p class="pool-card__desc">
+                Clean architectural proportions paired with molded full-width or corner steps, wide coping edges, and our self-supporting Quebec concrete wall system.
+              </p>
+              <ul class="pool-card__specs">
+                <li>Versatile rectangular &amp; L-shaped layouts</li>
+                <li>Compatible with automated safety covers</li>
+                <li>Precision-cut Canadian-made Trevi liners</li>
+              </ul>
+              <a href="#consultation" class="pool-card__link" data-prefill-interest="Inground Pool">Request Premium Quote <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </article>
+
+          <!-- Card 6: Trevi Fuzion Inground -->
           <article class="pool-card" data-category="inground">
             <div class="pool-card__media">
               <img
                 src="assets/images/hero-fuzion.webp"
-                alt="Trevi Fuzion inground lagoon swimming pool with stone coping and landscaped patio"
+                alt="Trevi Fuzion freeform inground swimming pool with natural flagstone patio and lush backyard greenery"
                 width="1100"
                 height="619"
                 loading="lazy"
@@ -321,89 +528,21 @@
               </button>
             </div>
             <div class="pool-card__body">
-              <span class="pool-card__meta">Inground Pool &bull; Quebec-Made</span>
+              <span class="pool-card__meta">Inground Pool &bull; Composite &amp; Concrete</span>
               <h3 class="pool-card__title">Trevi Fuzion</h3>
               <p class="pool-card__desc">
-                Interlocking polymer-composite panels reinforced with steel rebar and poured concrete — blending concrete permanence with rust-proof Canadian innovation.
+                Interlocking polymer-composite panels reinforced with steel rebar and poured concrete — blending custom freeform elegance with zero-rust Canadian engineering.
               </p>
               <ul class="pool-card__specs">
                 <li>Zero-corrosion composite &amp; concrete wall</li>
-                <li>Freeform &amp; architectural custom shapes</li>
+                <li>Organic lagoon &amp; curved resort shapes</li>
                 <li>Engineered for Calgary &amp; Okanagan freeze-thaw</li>
               </ul>
               <a href="#consultation" class="pool-card__link" data-prefill-interest="Inground Pool">Request Fuzion Quote <span aria-hidden="true">&rarr;</span></a>
             </div>
           </article>
 
-          <!-- Card 2: Trevi Futura Inground -->
-          <article class="pool-card" data-category="inground">
-            <div class="pool-card__media">
-              <img
-                src="assets/images/inground-futura.webp"
-                alt="Aerial view of a modern rectangular Trevi Futura inground pool beside a timber lounge deck"
-                width="1100"
-                height="619"
-                loading="lazy"
-              />
-              <button type="button" class="pool-card__zoom" aria-label="View Trevi Futura photo larger">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  <line x1="11" y1="8" x2="11" y2="14"></line>
-                  <line x1="8" y1="11" x2="14" y2="11"></line>
-                </svg>
-              </button>
-            </div>
-            <div class="pool-card__body">
-              <span class="pool-card__meta">Inground Pool &bull; Contemporary</span>
-              <h3 class="pool-card__title">Trevi Futura</h3>
-              <p class="pool-card__desc">
-                Crisp geometric lines, integrated full-width corner steps, and sleek modern coping crafted for contemporary urban lots and resort-style outdoor decks.
-              </p>
-              <ul class="pool-card__specs">
-                <li>Compact &amp; full-length rectangular layouts</li>
-                <li>Compatible with automated safety covers</li>
-                <li>Custom Canadian-made Trevi vinyl liners</li>
-              </ul>
-              <a href="#consultation" class="pool-card__link" data-prefill-interest="Inground Pool">Request Futura Quote <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
-
-          <!-- Card 3: Trevi Harmony Semi-Inground -->
-          <article class="pool-card" data-category="semi-inground">
-            <div class="pool-card__media">
-              <img
-                src="assets/images/semi-inground-harmony.webp"
-                alt="Trevi Harmony semi-inground swimming pool built cleanly into a multi-level backyard patio"
-                width="1100"
-                height="619"
-                loading="lazy"
-              />
-              <button type="button" class="pool-card__zoom" aria-label="View Trevi Harmony photo larger">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="11" cy="11" r="7"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                  <line x1="11" y1="8" x2="11" y2="14"></line>
-                  <line x1="8" y1="11" x2="14" y2="11"></line>
-                </svg>
-              </button>
-            </div>
-            <div class="pool-card__body">
-              <span class="pool-card__meta">Semi-Inground &bull; Sloped Terrain Specialist</span>
-              <h3 class="pool-card__title">Trevi Harmony &amp; Europa</h3>
-              <p class="pool-card__desc">
-                Our signature solution for sloped, hillside, and rocky yards across Kelowna, West Kelowna, and Calgary — delivering inground aesthetics without extreme excavation.
-              </p>
-              <ul class="pool-card__specs">
-                <li>Self-supporting walls handle elevation changes</li>
-                <li>Seamless deck, stonework, or retaining integration</li>
-                <li>Available in inground or semi-inground builds</li>
-              </ul>
-              <a href="#consultation" class="pool-card__link" data-prefill-interest="Semi-Inground Pool">Plan a Sloped-Yard Build <span aria-hidden="true">&rarr;</span></a>
-            </div>
-          </article>
-
-          <!-- Card 4: Trevi Omega Above-Ground -->
+          <!-- Card 7: Trevi Omega Above-Ground -->
           <article class="pool-card" data-category="above-ground">
             <div class="pool-card__media">
               <img
@@ -437,7 +576,7 @@
             </div>
           </article>
 
-          <!-- Card 5: Lacus Canadian Hot Tubs -->
+          <!-- Card 8: Lacus Canadian Hot Tubs -->
           <article class="pool-card" data-category="spas">
             <div class="pool-card__media">
               <img
@@ -471,7 +610,7 @@
             </div>
           </article>
 
-          <!-- Card 6: Trevi Swim Spas -->
+          <!-- Card 9: Trevi Swim Spas -->
           <article class="pool-card" data-category="spas">
             <div class="pool-card__media">
               <img
@@ -553,12 +692,12 @@
           <figure class="quebec-figure">
             <img
               src="assets/images/quebec-structure-cutaway.jpg"
-              alt="Three-step Trevi Fuzion wall construction showing interlocking composite panels, horizontal steel rebar, and poured concrete reinforcement"
+              alt="Three-step Trevi wall construction showing interlocking composite panels, horizontal steel rebar, and poured concrete reinforcement"
               width="728"
               height="555"
               loading="lazy"
             />
-            <figcaption>Inside a Trevi Fuzion wall: interlocking composite panels, steel rebar &amp; solid poured concrete.</figcaption>
+            <figcaption>Inside a Trevi wall: interlocking composite panels, steel rebar &amp; solid poured concrete.</figcaption>
           </figure>
         </div>
       </div>
@@ -596,18 +735,18 @@
         <div class="terrain-panel" id="terrain-sloped" role="tabpanel" aria-labelledby="tab-sloped">
           <div class="terrain-panel__media">
             <img
-              src="assets/images/inground-harmony.webp"
-              alt="Trevi Harmony pool integrated seamlessly into an elevated sloped backyard with surrounding patio"
-              width="1100"
-              height="619"
+              src="assets/images/prestige-exposed-hillside.jpg"
+              alt="Trevi Prestige Exposed concrete pool built into a sloped hillside with stacked-stone retaining facade and glass railings"
+              width="1600"
+              height="900"
               loading="lazy"
             />
           </div>
           <div class="terrain-panel__body">
-            <p class="eyebrow">Recommended: Semi-Inground Hybrid</p>
-            <h3>Trevi Harmony &amp; Europa Semi-Inground</h3>
+            <p class="eyebrow">Recommended: Semi-Inground &amp; Exposed Concrete</p>
+            <h3>Trevi Europea &amp; Prestige Exposed</h3>
             <p>
-              Hillside grades and bedrock in the Okanagan and Western Calgary often make traditional deep excavation cost-prohibitive. Trevi's self-supporting semi-inground walls turn slope changes into a striking architectural deck feature.
+              Hillside grades and bedrock in the Okanagan and Western Calgary often make traditional deep excavation cost-prohibitive. Trevi's self-supporting concrete walls turn slope changes into a striking architectural terrace feature.
             </p>
             <ul class="terrain-panel__list">
               <li>Engineered retaining strength built directly into the pool wall</li>
@@ -624,21 +763,21 @@
         <div class="terrain-panel" id="terrain-flat" role="tabpanel" aria-labelledby="tab-flat" hidden>
           <div class="terrain-panel__media">
             <img
-              src="assets/images/above-ground-omega-2.webp"
-              alt="Trevi Omega Canadian-made pool installed cleanly in a flat landscaped residential backyard"
+              src="assets/images/prestige-aerial.jpg"
+              alt="Aerial view of a Trevi Prestige concrete inground pool and clean white stone deck beside a modern cedar home"
               width="1100"
-              height="880"
+              height="688"
               decoding="async"
             />
           </div>
           <div class="terrain-panel__body">
-            <p class="eyebrow">Recommended: Inground Fuzion or Above-Ground Omega</p>
-            <h3>Full Choice from Flagship Inground to Turnkey Above-Ground</h3>
+            <p class="eyebrow">Recommended: Inground Prestige, Premium or Omega</p>
+            <h3>Full Choice from Flagship Concrete to Turnkey Above-Ground</h3>
             <p>
-              Level yards give you maximum design freedom — whether you want a custom concrete-reinforced Trevi Fuzion/Futura inground retreat or a fast-install Quebec aluminum/resin Omega pool with wrap-around decking.
+              Level yards give you maximum design freedom — whether you want a custom concrete-reinforced Trevi Prestige or Premium inground retreat, or a fast-install Quebec aluminum/resin Omega pool with wrap-around decking.
             </p>
             <ul class="terrain-panel__list">
-              <li>Fuzion &amp; Futura inground options for permanent home value</li>
+              <li>Prestige, Premium &amp; Fuzion inground options for lasting home value</li>
               <li>Omega &amp; Phoenix above-ground models ready in days, not months</li>
               <li>High-efficiency heat pumps to extend your BC/AB swim season</li>
             </ul>
@@ -917,8 +1056,8 @@
                 <div class="field">
                   <label for="consult-interest">Project Interest</label>
                   <select id="consult-interest" name="interest">
-                    <option value="Inground Pool">Inground Pool (Fuzion / Futura / Harmony)</option>
-                    <option value="Semi-Inground Pool">Semi-Inground Pool (Sloped Yard)</option>
+                    <option value="Inground Pool">Inground Pool (Prestige / Infinity / Premium / Fuzion)</option>
+                    <option value="Semi-Inground Pool">Semi-Inground Pool (Europea / Prestige Exposed)</option>
                     <option value="Above-Ground Pool">Above-Ground Pool (Omega / Phoenix)</option>
                     <option value="Lacus Hot Tub / Swim Spa">Lacus Hot Tub or Swim Spa</option>
                     <option value="Service / Opening / Liner">Service, Liner Replacement or Opening</option>
