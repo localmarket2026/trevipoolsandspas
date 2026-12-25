@@ -2555,6 +2555,133 @@ button {
   color: var(--ink-secondary);
 }
 
+/* ==========================================================================
+   Pool Liner & Reinforced Membrane Swatch Galleries
+   ========================================================================== */
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 1.25rem;
+}
+
+.swatch-grid--membranes {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.swatch-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.swatch-card[hidden] {
+  display: none;
+}
+
+.swatch-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--brand-cerulean);
+}
+
+.swatch-card__media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--bg-surface-warm);
+}
+
+.swatch-grid--membranes .swatch-card__media {
+  aspect-ratio: 3 / 2;
+}
+
+.swatch-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 420ms var(--ease-out);
+}
+
+.swatch-card:hover .swatch-card__media img {
+  transform: scale(1.05);
+}
+
+.swatch-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--brand-cerulean);
+  color: #fff;
+  box-shadow: 0 4px 12px hsla(204 59% 9% / 0.28);
+}
+
+.swatch-badge--gold {
+  background: var(--bg-deep);
+  color: #ffd35c;
+  border: 1px solid hsla(44 100% 68% / 0.4);
+}
+
+.swatch-card__body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.swatch-card__title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.swatch-card__meta {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.membrane-models-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
+.membrane-model-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.membrane-model-pill:hover {
+  border-color: var(--brand-cerulean);
+  color: var(--brand-cerulean);
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {

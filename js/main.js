@@ -90,9 +90,9 @@
     });
   }
 
-  /* 3. Pool & Spa Collection Filter */
+  /* 3. Pool, Spa & Liner Collection Filter */
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const poolCards = document.querySelectorAll('.pool-card');
+  const filterItems = document.querySelectorAll('.pool-card[data-category], .swatch-card[data-category]');
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -102,9 +102,10 @@
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-      poolCards.forEach((card) => {
-        const match = target === 'all' || card.dataset.category === target;
-        card.hidden = !match;
+      filterItems.forEach((item) => {
+        const cats = (item.dataset.category || '').split(/\s+/);
+        const match = target === 'all' || cats.includes(target);
+        item.hidden = !match;
       });
     });
   });
@@ -161,6 +162,17 @@
       const title = card ? card.querySelector('.pool-card__title')?.textContent : '';
       if (img) {
         openLightbox(img.src, img.alt, title || img.alt, btn);
+      }
+    });
+  });
+
+  document.querySelectorAll('.swatch-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const img = card.querySelector('img');
+      const title = card.querySelector('.swatch-card__title')?.textContent || '';
+      const meta = card.querySelector('.swatch-card__meta')?.textContent || '';
+      if (img) {
+        openLightbox(img.src, img.alt, meta ? `${title} (${meta})` : title || img.alt, card);
       }
     });
   });
