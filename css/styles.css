@@ -2017,6 +2017,287 @@ button {
   flex-shrink: 0;
 }
 
+/* ==========================================================================
+   Interactive Flip Brochure Viewer
+   ========================================================================== */
+.flipbook-shell {
+  background: var(--bg-deep);
+  border: 1px solid var(--border-on-dark);
+  border-radius: var(--radius-lg);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+.flipbook-shell:fullscreen {
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.25rem;
+  overflow: auto;
+}
+
+.flipbook-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.flipbook-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.flipbook-tab {
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-on-dark);
+  background: hsla(0 0% 100% / 0.06);
+  color: var(--ink-on-dark-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all var(--t-fast) var(--ease-out);
+}
+
+.flipbook-tab:hover {
+  color: #fff;
+  border-color: hsla(0 0% 100% / 0.4);
+}
+
+.flipbook-tab.is-active {
+  background: var(--brand-cerulean);
+  border-color: var(--brand-cerulean);
+  color: #fff;
+}
+
+.flipbook-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.flipbook-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-on-dark);
+  background: hsla(0 0% 100% / 0.07);
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.flipbook-icon-btn:hover {
+  background: hsla(0 0% 100% / 0.16);
+  border-color: hsla(0 0% 100% / 0.45);
+}
+
+.flipbook-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: clamp(320px, 56vw, 620px);
+  perspective: 1800px;
+  user-select: none;
+}
+
+.flipbook-nav-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid hsla(0 0% 100% / 0.28);
+  background: hsla(204 59% 14% / 0.86);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), opacity var(--t-fast) var(--ease-out);
+  z-index: 3;
+}
+
+.flipbook-nav-btn:hover:not(:disabled) {
+  background: var(--brand-cerulean);
+  border-color: var(--brand-cerulean);
+  transform: scale(1.06);
+}
+
+.flipbook-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .flipbook-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+  }
+  .flipbook-nav-btn:hover:not(:disabled) {
+    transform: translateY(-50%) scale(1.05);
+  }
+  .flipbook-nav-btn--prev { left: 0.35rem; }
+  .flipbook-nav-btn--next { right: 0.35rem; }
+}
+
+.flipbook-book {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  max-width: 1040px;
+  transform-style: preserve-3d;
+  transition: transform 320ms var(--ease-out), opacity 220ms var(--ease-out);
+}
+
+.flipbook-book.is-turning-next {
+  transform: rotateY(-8deg) scale(0.985);
+  opacity: 0.86;
+}
+
+.flipbook-book.is-turning-prev {
+  transform: rotateY(8deg) scale(0.985);
+  opacity: 0.86;
+}
+
+.flipbook-page {
+  position: relative;
+  flex: 1 1 50%;
+  max-width: 520px;
+  background: #fff;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 22px 54px hsla(204 70% 3% / 0.55);
+}
+
+.flipbook-page--single {
+  flex: 0 1 560px;
+  max-width: 560px;
+  border-radius: var(--radius-sm);
+}
+
+.flipbook-page--left {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.flipbook-page--right {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.flipbook-page--left::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  background: linear-gradient(90deg, transparent, hsla(204 59% 8% / 0.22));
+  pointer-events: none;
+}
+
+.flipbook-page--right::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 22px;
+  background: linear-gradient(270deg, transparent, hsla(204 59% 8% / 0.16));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.flipbook-page img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #fff;
+}
+
+.flipbook-page__num {
+  position: absolute;
+  bottom: 0.55rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: hsla(204 59% 9% / 0.72);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.flipbook-page--left .flipbook-page__num { left: 0.65rem; }
+.flipbook-page--right .flipbook-page__num,
+.flipbook-page--single .flipbook-page__num { right: 0.65rem; }
+
+.flipbook-controls {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-on-dark);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.flipbook-scrubber-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.flipbook-counter {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  min-width: 132px;
+}
+
+.flipbook-slider {
+  flex: 1;
+  min-width: 180px;
+  accent-color: var(--brand-sky);
+  cursor: pointer;
+}
+
+.flipbook-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.flipbook-chapter-btn {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-on-dark);
+  background: hsla(0 0% 100% / 0.05);
+  color: var(--ink-on-dark-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all var(--t-fast) var(--ease-out);
+}
+
+.flipbook-chapter-btn:hover {
+  color: #fff;
+  background: hsla(0 0% 100% / 0.14);
+  border-color: var(--brand-sky);
+}
+
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
