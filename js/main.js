@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Trevi Pools & Spas — Homepage Interactive Logic
+   Trevi Pools & Spas: Interactive Logic
    ========================================================================== */
 
 (() => {
@@ -274,7 +274,7 @@
         } catch (err) {
           calgaryStatus.hidden = false;
           calgaryStatus.className = 'form-status form-status--error';
-          calgaryStatus.textContent = 'Unable to send online right now — please call our Calgary showroom directly at (403) 698-8485.';
+          calgaryStatus.textContent = 'Unable to send online right now. Please call our Calgary showroom directly at (403) 698-8485.';
           return;
         }
       }

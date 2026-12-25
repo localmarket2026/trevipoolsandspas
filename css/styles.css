@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Trevi Pools & Spas — Western Canada (Kelowna, BC & Calgary, AB)
+   Trevi Pools & Spas: Western Canada (Kelowna, BC & Calgary, AB)
    Architectural Design System & Homepage Stylesheet
    ========================================================================== */
 
 :root {
-  /* Core Palette — Sunlit Stone, Deep Marine Slate & Pool Cerulean */
+  /* Core Palette: Sunlit Stone, Deep Marine Slate & Pool Cerulean */
   --bg-canvas: hsl(42 28% 98%);
   --bg-surface: hsl(0 0% 100%);
   --bg-surface-warm: hsl(40 22% 94%);
@@ -483,7 +483,7 @@ button {
 }
 
 /* ==========================================================================
-   Hero — Sunlit Full-Bleed Architectural Pool Showcase
+   Hero: Sunlit Full-Bleed Architectural Pool Showcase
    ========================================================================== */
 .hero {
   position: relative;
@@ -888,7 +888,7 @@ button {
 }
 
 /* ==========================================================================
-   Made in Quebec — Engineering & Factory Heritage Band
+   Made in Quebec: Engineering & Factory Heritage Band
    ========================================================================== */
 .quebec-grid {
   display: grid;
