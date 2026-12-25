@@ -270,10 +270,11 @@ button {
   left: 0;
   right: 0;
   z-index: 100;
-  padding-block: 0.9rem;
-  background-color: hsla(204 59% 10% / 0.58);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid hsla(0 0% 100% / 0.12);
+  padding-block: 0.85rem;
+  background-color: hsla(0 0% 100% / 0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid hsla(204 24% 85% / 0.65);
+  box-shadow: 0 2px 16px hsla(207 46% 12% / 0.05);
   transition:
     background-color var(--t-base) var(--ease-out),
     padding var(--t-base) var(--ease-out),
@@ -282,10 +283,10 @@ button {
 }
 
 .site-header.is-scrolled {
-  padding-block: 0.7rem;
-  background-color: hsla(0 0% 100% / 0.96);
+  padding-block: 0.68rem;
+  background-color: hsla(0 0% 100% / 0.97);
   border-bottom-color: var(--border-subtle);
-  box-shadow: 0 8px 24px hsla(207 46% 12% / 0.06);
+  box-shadow: 0 8px 24px hsla(207 46% 12% / 0.07);
 }
 
 .header-inner {
@@ -300,32 +301,22 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-sm);
-  background-color: hsla(0 0% 100% / 0.95);
-  box-shadow: 0 2px 10px hsla(204 59% 11% / 0.14);
-  transition: box-shadow var(--t-fast) var(--ease-out);
-}
-
-.site-header.is-scrolled .brand-logo {
-  background-color: transparent;
-  box-shadow: none;
-  padding-inline: 0;
+  padding: 0.15rem 0;
 }
 
 .brand-logo img {
-  width: 118px;
-  height: 39px;
+  width: 122px;
+  height: 40px;
   object-fit: contain;
 }
 
 .brand-logo__region {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--ink-secondary);
-  padding-left: 0.75rem;
+  padding-left: 0.8rem;
   border-left: 1px solid var(--border-subtle);
   display: none;
 }
@@ -351,7 +342,7 @@ button {
 .nav-link {
   font-size: 0.92rem;
   font-weight: 600;
-  color: hsla(0 0% 100% / 0.92);
+  color: var(--ink-primary);
   position: relative;
   padding-block: 0.25rem;
   transition: color var(--t-fast) var(--ease-out);
@@ -370,16 +361,12 @@ button {
   transition: transform var(--t-fast) var(--ease-out);
 }
 
+.nav-link:hover {
+  color: var(--brand-cerulean);
+}
+
 .nav-link:hover::after {
   transform: scaleX(1);
-}
-
-.site-header.is-scrolled .nav-link {
-  color: var(--ink-primary);
-}
-
-.site-header.is-scrolled .nav-link:hover {
-  color: var(--brand-cerulean);
 }
 
 .header-actions {
@@ -395,7 +382,7 @@ button {
 }
 
 .nav-cta {
-  padding: 0.65rem 1.2rem;
+  padding: 0.65rem 1.25rem;
   font-size: 0.88rem;
 }
 
@@ -406,14 +393,7 @@ button {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-sm);
-  border: 1px solid hsla(0 0% 100% / 0.35);
-  background: hsla(204 59% 11% / 0.45);
-  color: #fff;
-  backdrop-filter: blur(8px);
-}
-
-.site-header.is-scrolled .menu-toggle {
-  border-color: var(--border-subtle);
+  border: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   color: var(--ink-primary);
 }
@@ -489,7 +469,7 @@ button {
 }
 
 /* ==========================================================================
-   Hero — Full-Bleed Architectural Pool Showcase
+   Hero — Sunlit Full-Bleed Architectural Pool Showcase
    ========================================================================== */
 .hero {
   position: relative;
@@ -498,7 +478,7 @@ button {
   flex-direction: column;
   justify-content: flex-end;
   padding-top: 7.5rem;
-  background-color: var(--bg-deep);
+  background-color: hsl(201 44% 22%);
   color: #fff;
   overflow: hidden;
 }
@@ -526,6 +506,7 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center 55%;
+  filter: brightness(1.08) saturate(1.14) contrast(1.03);
 }
 
 .hero__scrim {
@@ -533,8 +514,8 @@ button {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, hsla(204 59% 8% / 0.32) 0%, hsla(204 59% 8% / 0.08) 42%, hsla(204 59% 8% / 0.72) 100%),
-    linear-gradient(90deg, hsla(204 59% 8% / 0.76) 0%, hsla(204 59% 8% / 0.36) 46%, hsla(204 59% 8% / 0.04) 80%);
+    radial-gradient(ellipse 68% 82% at 14% 62%, hsla(203 65% 11% / 0.62) 0%, hsla(203 65% 11% / 0.28) 52%, hsla(203 65% 11% / 0) 82%),
+    linear-gradient(180deg, hsla(203 58% 12% / 0.08) 0%, hsla(203 58% 12% / 0) 48%, hsla(203 62% 11% / 0.36) 100%);
 }
 
 .hero__content {
@@ -555,7 +536,7 @@ button {
 }
 
 .hero__copy {
-  max-width: 680px;
+  max-width: 670px;
 }
 
 .hero__switcher {
@@ -570,7 +551,7 @@ button {
     flex-direction: column;
     align-items: stretch;
     align-self: flex-end;
-    min-width: 215px;
+    min-width: 225px;
   }
 }
 
@@ -579,29 +560,30 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.6rem 0.9rem;
+  padding: 0.62rem 0.95rem;
   border-radius: var(--radius-sm);
-  border: 1px solid hsla(0 0% 100% / 0.24);
-  background: hsla(204 59% 9% / 0.56);
-  backdrop-filter: blur(10px);
-  color: hsla(0 0% 100% / 0.8);
-  font-size: 0.82rem;
+  border: 1px solid hsla(0 0% 100% / 0.48);
+  background: hsla(0 0% 100% / 0.2);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-size: 0.83rem;
   font-weight: 600;
   text-align: left;
+  text-shadow: 0 1px 6px hsla(204 59% 10% / 0.45);
   transition: all var(--t-fast) var(--ease-out);
 }
 
 .hero-switch-btn:hover {
-  background: hsla(204 59% 9% / 0.78);
-  color: #fff;
-  border-color: hsla(0 0% 100% / 0.5);
+  background: hsla(0 0% 100% / 0.36);
+  border-color: #fff;
 }
 
 .hero-switch-btn.is-active {
-  background: hsla(0 0% 100% / 0.95);
+  background: hsla(0 0% 100% / 0.96);
   color: var(--bg-deep);
   border-color: #fff;
-  box-shadow: 0 8px 24px hsla(204 59% 9% / 0.28);
+  text-shadow: none;
+  box-shadow: 0 10px 28px hsla(204 59% 9% / 0.22);
 }
 
 .hero-switch-btn__tag {
@@ -609,15 +591,21 @@ button {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.7;
+  opacity: 0.78;
+}
+
+.hero-switch-btn.is-active .hero-switch-btn__tag {
+  color: var(--brand-cerulean);
+  opacity: 1;
 }
 
 .hero__kicker {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--brand-sun-bright);
+  color: hsl(47 100% 66%);
+  text-shadow: 0 1px 10px hsla(204 65% 8% / 0.55);
   margin: 0 0 1rem;
 }
 
@@ -628,14 +616,16 @@ button {
   line-height: 1.06;
   letter-spacing: -0.028em;
   max-width: 17ch;
+  text-shadow: 0 4px 26px hsla(204 65% 8% / 0.48);
   margin: 0 0 1.25rem;
 }
 
 .hero__subtitle {
   font-size: clamp(1.02rem, 1.45vw, 1.2rem);
   line-height: 1.6;
-  color: hsla(0 0% 100% / 0.9);
-  max-width: 56ch;
+  color: hsla(0 0% 100% / 0.96);
+  text-shadow: 0 2px 14px hsla(204 65% 8% / 0.45);
+  max-width: 55ch;
   margin: 0 0 2rem;
 }
 
@@ -648,9 +638,11 @@ button {
 .hero-metrics {
   position: relative;
   z-index: 2;
-  border-top: 1px solid hsla(0 0% 100% / 0.16);
-  background: hsla(204 59% 9% / 0.72);
-  backdrop-filter: blur(12px);
+  border-top: 1px solid hsla(204 24% 85% / 0.8);
+  border-bottom: 1px solid var(--border-subtle);
+  background: hsla(0 0% 100% / 0.93);
+  backdrop-filter: blur(16px);
+  color: var(--ink-primary);
 }
 
 .hero-metrics__grid {
@@ -666,8 +658,8 @@ button {
 
 .hero-metric {
   padding: 1.35rem 1.25rem;
-  border-right: 1px solid hsla(0 0% 100% / 0.1);
-  border-bottom: 1px solid hsla(0 0% 100% / 0.1);
+  border-right: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .hero-metric:last-child {
@@ -677,7 +669,7 @@ button {
 @media (min-width: 800px) {
   .hero-metric {
     border-bottom: none;
-    padding: 1.5rem 1.75rem;
+    padding: 1.45rem 1.75rem;
   }
   .hero-metric:first-child {
     padding-left: 0;
@@ -687,16 +679,16 @@ button {
 .hero-metric__value {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.48rem;
   font-weight: 500;
   line-height: 1.15;
-  color: #fff;
+  color: var(--bg-deep);
 }
 
 .hero-metric__label {
   display: block;
   font-size: 0.82rem;
-  color: var(--ink-on-dark-muted);
+  color: var(--ink-secondary);
   margin-top: 0.25rem;
 }
 
