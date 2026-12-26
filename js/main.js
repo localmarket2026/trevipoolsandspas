@@ -228,26 +228,29 @@
     });
   });
 
-  /* 7. Calgary Dedicated Quote Form Handler
-     Configure CALGARY_CRM_WEBHOOK_URL (or swap in Calgary's CRM iframe) to post directly to Calgary's CRM. */
-  const CALGARY_CRM_WEBHOOK_URL = '';
+  /* 7. Calgary Dedicated Quote, Contact & Service Form Handler
+     Posts to Vercel Serverless Function /api/calgary-lead/ (emails jesse@trevicalgary.ca via Resend). */
+  const CALGARY_LEAD_ENDPOINT = '/api/calgary-lead/';
   const calgaryForm = document.getElementById('calgary-consultation-form');
   const calgaryStatus = document.getElementById('calgary-form-status');
 
   if (calgaryForm && calgaryStatus) {
     calgaryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      const submitBtn = calgaryForm.querySelector('#calgary-consult-submit');
       const firstName = calgaryForm.querySelector('#calgary-first-name')?.value.trim() || '';
       const lastName = calgaryForm.querySelector('#calgary-last-name')?.value.trim() || '';
       const email = calgaryForm.querySelector('#calgary-email')?.value.trim() || '';
       const phone = calgaryForm.querySelector('#calgary-phone')?.value.trim() || '';
       const address = calgaryForm.querySelector('#calgary-address')?.value.trim() || '';
       const city = calgaryForm.querySelector('#calgary-city')?.value.trim() || 'Calgary, AB';
-      const reason = calgaryReasonSelect?.value || 'Inground Pool';
+      const reason = calgaryForm.querySelector('#calgary-reason')?.value || 'Inground Pool';
       const access = calgaryForm.querySelector('#calgary-access')?.value || '';
       const promoCode = calgaryForm.querySelector('#calgary-promo')?.value.trim() || '';
       const message = calgaryForm.querySelector('#calgary-notes')?.value.trim() || '';
+      const website = calgaryForm.querySelector('input[name="website"]')?.value || '';
       const consentCheckbox = calgaryForm.querySelector('#calgary-consent');
+      const formType = calgaryForm.dataset.formType || 'quote';
 
       if (!firstName || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         calgaryStatus.hidden = false;
@@ -259,44 +262,74 @@
       if (consentCheckbox && !consentCheckbox.checked) {
         calgaryStatus.hidden = false;
         calgaryStatus.className = 'form-status form-status--error';
-        calgaryStatus.textContent = 'Please check the consent box so our Calgary team can contact you regarding your quote.';
+        calgaryStatus.textContent = 'Please check the consent box so our Calgary team can contact you regarding your request.';
         return;
       }
 
-      if (CALGARY_CRM_WEBHOOK_URL) {
+      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      calgaryStatus.hidden = true;
+
+      try {
+        const resp = await fetch(CALGARY_LEAD_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            branch: 'Calgary, AB',
+            formType,
+            sourcePage: window.location.pathname || '/',
+            firstName,
+            lastName,
+            email,
+            phone,
+            address,
+            city,
+            province: 'AB',
+            reason,
+            yardAccess: access,
+            promoCode,
+            message,
+            website,
+            consent: consentCheckbox ? consentCheckbox.checked : true
+          })
+        });
+
+        let data = {};
         try {
-          const resp = await fetch(CALGARY_CRM_WEBHOOK_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              branch: 'Calgary, AB',
-              firstName,
-              lastName,
-              email,
-              phone,
-              address,
-              city,
-              province: 'AB',
-              reason,
-              yardAccess: access,
-              promoCode,
-              message,
-              consent: consentCheckbox ? consentCheckbox.checked : true,
-            }),
-          });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        } catch (err) {
-          calgaryStatus.hidden = false;
-          calgaryStatus.className = 'form-status form-status--error';
-          calgaryStatus.textContent = 'Unable to send online right now. Please call our Calgary showroom directly at (403) 698-8485.';
-          return;
+          data = await resp.json();
+        } catch {
+          data = {};
+        }
+
+        if (!resp.ok || data.ok === false) {
+          throw new Error(data.error || `HTTP ${resp.status}`);
+        }
+
+        calgaryStatus.hidden = false;
+        calgaryStatus.className = 'form-status form-status--success';
+        calgaryStatus.textContent =
+          data.message ||
+          `Thank you, ${firstName}. Your ${reason} request for ${city} has been sent to our Calgary team. For immediate assistance, call Calgary directly at (403) 698-8485.`;
+        calgaryForm.reset();
+      } catch (err) {
+        calgaryStatus.hidden = false;
+        calgaryStatus.className = 'form-status form-status--error';
+        const isStaticPreview = window.location.hostname.endsWith('github.io');
+        calgaryStatus.textContent = isStaticPreview
+          ? 'This form submits live once deployed on Vercel. For immediate Calgary assistance, call (403) 698-8485 or email jesse@trevicalgary.ca.'
+          : err.message && !/^HTTP\s+\d+/.test(err.message)
+            ? err.message
+            : 'Unable to send online right now. Please call our Calgary showroom directly at (403) 698-8485 or email jesse@trevicalgary.ca.';
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
         }
       }
-
-      calgaryStatus.hidden = false;
-      calgaryStatus.className = 'form-status form-status--success';
-      calgaryStatus.textContent = `Thank you, ${firstName}. Your ${reason} inquiry for ${city} has been prepared for our Calgary team. For immediate assistance, call Calgary directly at (403) 698-8485.`;
-      calgaryForm.reset();
     });
   }
 })();
+

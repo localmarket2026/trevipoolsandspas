@@ -141,13 +141,37 @@
         </aside>
       </div>
     </section>
-    <section class="section section--warm" id="calgary-quote">
+    <section class="section section--warm" id="service-dispatch">
       <div class="container">
-        <div class="consult-grid">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Choose Your Local Service Branch</p>
+            <h2 class="section-title">Book Pool or Spa Service &amp; Repairs</h2>
+            <p class="section-lead">
+              Kelowna and Calgary operate separate local technician teams. Select your region below so your request routes straight to the right office.
+            </p>
+          </div>
+        </div>
+
+        <div class="branch-switcher" role="tablist" aria-label="Choose your Trevi service office">
+          <button type="button" class="branch-tab is-active" role="tab" aria-selected="true" aria-controls="service-panel-calgary" data-branch="calgary" id="service-tab-calgary">
+            <span class="branch-tab__city">Calgary &amp; Southern Alberta</span>
+            <span class="branch-tab__meta">4427D 72 Ave SE<br />(403)&nbsp;698-8485</span>
+          </button>
+          <button type="button" class="branch-tab" role="tab" aria-selected="false" aria-controls="service-panel-kelowna" data-branch="kelowna" id="service-tab-kelowna">
+            <span class="branch-tab__city">Kelowna &amp; Okanagan, BC</span>
+            <span class="branch-tab__meta">151 Adams Rd #3<br />(778)&nbsp;753-0141</span>
+          </button>
+        </div>
+
+        <!-- Calgary Service Request Panel (Vercel /api/calgary-lead/ -> jesse@trevicalgary.ca) -->
+        <div class="consult-grid" id="service-panel-calgary" role="tabpanel" aria-labelledby="service-tab-calgary" data-branch-panel="calgary">
           <div class="branch-contact-box">
-            <span class="crm-badge">Alberta &bull; Calgary Showroom</span>
-            <h2>Trevi Pools &amp; Spas Calgary</h2>
-            <p>Connect directly with our Calgary team at 4427D 72 Ave SE or call (403) 698-8485. For Kelowna inquiries, visit our <a href="../quote-request-kelowna/">Kelowna Quote Form</a>.</p>
+            <span class="crm-badge">Alberta &bull; Calgary Service Team</span>
+            <h3>Trevi Pools &amp; Spas Calgary</h3>
+            <p>
+              Our Calgary technicians handle pool and hot tub repairs, leak detection, spring openings, freeze-proof winter closings, and liner replacements, backed by the largest in-store parts selection in Calgary.
+            </p>
             <ul class="branch-contact-list">
               <li><span>Showroom</span><strong>4427D 72 Ave SE, Calgary, AB T2G 2G5</strong></li>
               <li><span>Phone</span><a href="tel:+14036988485">(403) 698-8485</a></li>
@@ -155,36 +179,75 @@
               <li><span>Saturday</span><strong>10:00 AM - 4:00 PM (Sun Closed)</strong></li>
             </ul>
           </div>
+
           <div class="consult-form-card">
-            <form id="calgary-consultation-form" novalidate>
+            <form id="calgary-consultation-form" data-form-type="service" novalidate>
+              <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
               <div class="form-grid">
                 <div class="form-grid form-grid--2">
-                  <div class="field"><label for="calgary-first-name">First Name</label><input id="calgary-first-name" name="first_name" type="text" required placeholder="Jordan" /></div>
-                  <div class="field"><label for="calgary-last-name">Last Name</label><input id="calgary-last-name" name="last_name" type="text" placeholder="Taylor" /></div>
+                  <div class="field"><label for="calgary-first-name">First Name</label><input id="calgary-first-name" name="first_name" type="text" autocomplete="given-name" required placeholder="Jordan" /></div>
+                  <div class="field"><label for="calgary-last-name">Last Name</label><input id="calgary-last-name" name="last_name" type="text" autocomplete="family-name" placeholder="Taylor" /></div>
                 </div>
                 <div class="form-grid form-grid--2">
-                  <div class="field"><label for="calgary-email">Email Address</label><input id="calgary-email" name="email" type="email" required placeholder="jordan@example.ca" /></div>
-                  <div class="field"><label for="calgary-phone">Phone Number</label><input id="calgary-phone" name="phone" type="tel" placeholder="(403) 555-0192" /></div>
+                  <div class="field"><label for="calgary-email">Email Address</label><input id="calgary-email" name="email" type="email" autocomplete="email" required placeholder="jordan@example.ca" /></div>
+                  <div class="field"><label for="calgary-phone">Phone Number</label><input id="calgary-phone" name="phone" type="tel" autocomplete="tel" placeholder="(403) 555-0192" /></div>
                 </div>
                 <div class="form-grid form-grid--2">
-                  <div class="field"><label for="calgary-city">City / Community</label><input id="calgary-city" name="city" type="text" placeholder="Calgary, Okotoks, Airdrie..." /></div>
-                  <div class="field">
-                    <label for="calgary-reason">Request Type</label>
-                    <select id="calgary-reason" name="reason">
-                      <option value="Inground Pool" >Inground Pool</option>
-                      <option value="Semi-Inground Pool">Semi-Inground Pool</option>
-                      <option value="Above-Ground Pool">Above-Ground Pool</option>
-                      <option value="Lacus Hot Tub / Swim Spa">Canadian-Made Hot Tub or Swim Spa</option>
-                      <option value="Service / Opening / Liner" selected>Service, Liner Replacement or Opening</option>
-                    </select>
-                  </div>
+                  <div class="field"><label for="calgary-address">Street Address</label><input id="calgary-address" name="address" type="text" autocomplete="street-address" placeholder="123 Foothills Dr SW" /></div>
+                  <div class="field"><label for="calgary-city">City / Community</label><input id="calgary-city" name="city" type="text" autocomplete="address-level2" placeholder="Calgary, Okotoks, Airdrie..." /></div>
                 </div>
-                <div class="field"><label for="calgary-notes">Details</label><textarea id="calgary-notes" name="message" rows="3" placeholder="Tell our team how we can help..."></textarea></div>
-                <label class="checkbox-field"><input type="checkbox" id="calgary-consent" name="consent" checked /><span>I consent to Trevi Pools &amp; Spas contacting me regarding my request.</span></label>
-                <button type="submit" class="btn btn--primary" id="calgary-consult-submit">Send Request</button>
+                <div class="field">
+                  <label for="calgary-reason">Service Needed</label>
+                  <select id="calgary-reason" name="reason">
+                    <option value="Pool Repair / Leak Detection" selected>Pool Repair / Leak Detection</option>
+                    <option value="Hot Tub / Spa Repair">Hot Tub / Spa Repair</option>
+                    <option value="Pool Opening or Winter Closing">Pool Opening or Winter Closing</option>
+                    <option value="Liner Measurement / Replacement">Liner Measurement / Replacement</option>
+                    <option value="Pump, Filter or Water Heater Service">Pump, Filter or Water Heater Service</option>
+                    <option value="Weekly / Bi-Weekly Maintenance">Weekly / Bi-Weekly Maintenance</option>
+                    <option value="Pool or Spa Installation">Pool or Spa Installation</option>
+                  </select>
+                </div>
+                <div class="field"><label for="calgary-notes">Service Details</label><textarea id="calgary-notes" name="message" rows="3" placeholder="Describe the issue, pool/spa model, or preferred service window..."></textarea></div>
+                <label class="checkbox-field"><input type="checkbox" id="calgary-consent" name="consent" checked /><span>I consent to Trevi Pools &amp; Spas Calgary contacting me regarding my service request.</span></label>
+                <button type="submit" class="btn btn--primary" id="calgary-consult-submit">Send Calgary Service Request</button>
               </div>
               <div id="calgary-form-status" class="form-status" role="status" aria-live="polite" hidden></div>
             </form>
+          </div>
+        </div>
+
+        <!-- Kelowna Service Request Panel (Live Catalyst CRM) -->
+        <div class="consult-grid" id="service-panel-kelowna" role="tabpanel" aria-labelledby="service-tab-kelowna" data-branch-panel="kelowna" hidden>
+          <div class="branch-contact-box">
+            <span class="crm-badge">British Columbia &bull; Kelowna Service Team</span>
+            <h3>Trevi Pools &amp; Spas Kelowna</h3>
+            <p>
+              Submissions go directly into our Kelowna CRM for fast Okanagan dispatch. Need parts today? We are the only company in Kelowna stocking full chemicals, filters, water heaters, and water pumps in-store.
+            </p>
+            <ul class="branch-contact-list">
+              <li><span>Showroom</span><strong>151 Adams Rd #3, Kelowna, BC V1X 7T5</strong></li>
+              <li><span>Store Phone</span><a href="tel:+17787530141">(778) 753-0141</a></li>
+              <li><span>Direct / Sales</span><a href="tel:+12502588202">(250) 258-8202</a></li>
+            </ul>
+          </div>
+
+          <div class="crm-embed-card">
+            <iframe
+              src="https://api.catalystcrm.ca/widget/form/U9ZjS6lJDLfqTw6Ecfti"
+              class="crm-embed-frame"
+              id="inline-U9ZjS6lJDLfqTw6Ecfti"
+              data-layout='{"id":"INLINE"}'
+              data-trigger-type="alwaysShow"
+              data-activation-type="alwaysActivated"
+              data-deactivation-type="neverDeactivate"
+              data-form-name="Kelowna Service Request"
+              data-height="760"
+              data-layout-iframe-id="inline-U9ZjS6lJDLfqTw6Ecfti"
+              data-form-id="U9ZjS6lJDLfqTw6Ecfti"
+              title="Trevi Pools and Spas Kelowna Service Request Form"
+              loading="lazy"
+            ></iframe>
           </div>
         </div>
       </div>
@@ -235,6 +298,7 @@
     </div>
   </footer>
 
+  <script src="https://api.catalystcrm.ca/js/form_embed.js" defer></script>
   <script src="../js/main.js" defer></script>
 </body>
 </html>
